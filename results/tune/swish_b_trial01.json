@@ -1,0 +1,13 @@
+{
+ "arm": "swish_b",
+ "trial": 1,
+ "cfg": {
+  "lr": 0.0004453168652083333,
+  "weight_decay": 0.0006136175998365303,
+  "head_init_mult": 2.637898309616004
+ },
+ "acc": 81.8,
+ "train_seconds": 44.662704995999775,
+ "diverged": false,
+ "final_loss": 0.47029179334640503
+}

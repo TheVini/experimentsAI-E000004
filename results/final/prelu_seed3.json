@@ -1,0 +1,13 @@
+{
+ "arm": "prelu",
+ "seed": 3,
+ "cfg": {
+  "lr": 0.008292776469965502,
+  "weight_decay": 0.033459444241770164,
+  "head_init_mult": 0.272985345782565
+ },
+ "acc": 89.29,
+ "train_seconds": 94.78463778900004,
+ "diverged": false,
+ "final_loss": 0.12212979793548584
+}

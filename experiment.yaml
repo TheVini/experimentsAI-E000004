@@ -1,0 +1,137 @@
+id: E000004
+title: Learnable per-neuron activations vs ReLU/GELU on CIFAR-10
+slug: learnable-activations
+status: concluded
+derived_from: null
+techniques:
+- learnable activation functions
+- PReLU
+- learnable Swish
+- equivalence testing
+references:
+- title: Molina et al. Pade Activation Units (arXiv:1907.06732)
+  url: https://arxiv.org/abs/1907.06732
+  reason: closest prior work on learnable activations
+- title: Ramachandran et al. Searching for Activation Functions (arXiv:1710.05941)
+  url: https://arxiv.org/abs/1710.05941
+  reason: Swish
+- title: Orthogonal-Pade Activation Functions (arXiv:2106.09693)
+  url: https://arxiv.org/abs/2106.09693
+  reason: trainable rational follow-up
+- title: 'ErfAct and Pserf: trainable activation functions (arXiv:2109.04386)'
+  url: https://arxiv.org/abs/2109.04386
+  reason: trainable families
+- title: P+RSigELU trainable activations, Neural Comput. Appl. (doi 10.1007/s00521-024-09538-9; title not verified)
+  url: https://doi.org/10.1007/s00521-024-09538-9
+  reason: trainable families
+- title: He et al. 2015 (PReLU); Hendrycks and Gimpel 2016 (GELU)
+  url: ''
+  reason: background knowledge
+- title: Krizhevsky. Learning Multiple Layers of Features from Tiny Images (2009)
+  url: https://www.cs.toronto.edu/~kriz/cifar.html
+  reason: CIFAR-10 dataset
+pros:
+- 'GELU: +0.40 pp over ReLU at no cost'
+- PReLU and learnable Swish are equivalent to ReLU within +-0.5 pp
+cons:
+- 'Learnable activations: no detectable gain and 42-49% slower per run'
+- Rational arm dropped (untrainable as designed, 11x slower)
+potential_benefits: None for learnable activations in small BN CNNs; a fixed GELU is a free small gain
+fields:
+- deep learning architecture design
+conclusion: Per-neuron PReLU and learnable Swish are equivalent to ReLU (within 0.5 pp) at 42-49% more time; GELU gives +0.4
+  pp
+concluded_on: '2026-12-19'
+hypothesis:
+  h1: Each of GELU, per-neuron PReLU and per-neuron learnable Swish differs from ReLU in CIFAR-10 test accuracy by >= 0.5
+    pp (two-sided).
+  h0: '|difference| >= 0.5 pp rejected only if TOST (alpha 0.05, margin 0.5 pp) shows equivalence.'
+  preregistered_on: 2026-12-19
+findings:
+- id: F-010
+  kind: 'null'
+  statement: 'Per-neuron PReLU vs ReLU, CIFAR-10 CNN: Δ = +0.14 pp (95% CI [−0.12, +0.39], n = 10 seeds per arm, d = +0.51,
+    Holm p = 0.54, TOST ±0.5 pp p = 0.0036): equivalent.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-011
+  kind: 'null'
+  statement: 'Per-neuron learnable-β Swish vs ReLU: Δ = +0.05 pp (95% CI [−0.15, +0.26], d = +0.24, Holm p = 0.60, TOST ±0.5
+    pp p = 1.4e−4): equivalent; 49% slower per run.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-012
+  kind: positive
+  statement: 'GELU vs ReLU: Δ = +0.40 pp (95% CI [+0.18, +0.63], d = +1.68, Holm p = 0.0045, TOST p = 0.19): small reliable
+    gain, below the 0.5 pp pre-registered minimum effect, inconclusive by the rules.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-19'
+    N: 0.5
+    E: 3.5
+    R: 2.5
+    trl: 3
+    A: 1
+    C: 2.5
+    justification:
+      N: PReLU, learnable Swish, PAU and many trainable activations are published; re-test with stricter protocol. 3 web queries,
+        abstract-level.
+      E: '10 seeds per arm. Outcome: per-neuron PReLU (+0.14 pp, 95% CI -0.12 to +0.39) and learnable Swish (+0.05 pp, CI -0.15 to +0.26) are shown equivalent to ReLU within 0.5 pp (TOST p = 0.0036 and 1.4e-4); GELU +0.40 pp (d = 1.68, Holm p = 0.0045) is a reliable gain but below the pre-registered 0.5 pp minimum and not equivalent (TOST p = 0.19), so inconclusive by the rules. Two equivalences plus one reliable small effect give 3.5; one dataset and architecture and one dropped arm keep it from 4.'
+      R: Code, uv.lock, logs, one-command script; not run from a fresh clone, not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept.'
+      A: Practical conclusion is to skip learnable activations here; GELU +0.4 pp is small.
+      C: Active but incremental topic.
+    search_queries:
+    - learnable activation functions per-neuron PReLU Swish trainable rational activation comparison CIFAR-10 CNN
+    - Padé activation units learnable rational activation functions deep networks
+    - Searching for activation functions Swish automated search Ramachandran; GELU vs ReLU controlled comparison seeds
+  last_commit:
+    date: '2026-12-22'
+    N: 0.5
+    E: 3.0
+    R: 3.0
+    trl: 3
+    A: 1
+    C: 2.5
+    justification:
+      N: PReLU, learnable Swish, PAU and many trainable activations are published; re-test with stricter protocol. 3 web queries,
+        abstract-level.
+      E: 'Rescored 2026-12-22: E re-applied from the rubric (equivalence shown scores 3; 10 seeds with d >= 1.2 and p < 0.001
+        on one data set scores 4). Value at conclusion was 3.5 (10 seeds, two TOST equivalences and one reliable small effect;
+        single dataset/architecture; one arm dropped.)'
+      R: 'Rescored 2026-12-22: R = 3.0, the rubric anchor (one-command reproduction with pinned environment); earlier R values
+        of 2.5 or 3.5 were not distinguished by evidence. Value at conclusion was 2.5 (Code, uv.lock, logs, one-command script;
+        not run from a fresh clone, not bit-deterministic.)'
+      T: 'TRL 3: experimental proof of concept.'
+      A: Practical conclusion is to skip learnable activations here; GELU +0.4 pp is small.
+      C: Active but incremental topic.
+    search_queries:
+    - learnable activation functions per-neuron PReLU Swish trainable rational activation comparison CIFAR-10 CNN
+    - Padé activation units learnable rational activation functions deep networks
+    - Searching for activation functions Swish automated search Ramachandran; GELU vs ReLU controlled comparison seeds
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- learnable activation functions
+- PReLU
+- learnable Swish
+- equivalence testing
+- negative results
+- reproducibility
+abstract: Learnable activation functions are widely proposed as drop-in improvements over ReLU, usually with a few seeds and
+  unequal tuning. In a small CIFAR-10 CNN, with equal tuning budget (12 random-search trials per arm), 10 seeds and pre-registered
+  tests (Welch, Holm, TOST), per-neuron PReLU and per-neuron learnable-β Swish are statistically equivalent to ReLU within
+  ±0.5 pp (differences +0.14 and +0.05 pp) while costing 42-49% more training time. A fixed GELU is slightly better than ReLU
+  (+0.40 pp, 95% CI 0.18 to 0.63). A rational-function arm could not be trained as designed and is excluded. In this setting
+  a good fixed activation is as useful as learnable ones.

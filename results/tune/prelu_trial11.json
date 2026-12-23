@@ -1,0 +1,13 @@
+{
+ "arm": "prelu",
+ "trial": 11,
+ "cfg": {
+  "lr": 0.0014007644229941743,
+  "weight_decay": 0.00015216045191165944,
+  "head_init_mult": 0.3933655355175745
+ },
+ "acc": 85.3,
+ "train_seconds": 42.5391621939998,
+ "diverged": false,
+ "final_loss": 0.3537774682044983
+}

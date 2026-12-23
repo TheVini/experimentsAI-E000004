@@ -1,0 +1,5 @@
+relu {'acc': 64.42, 'train_seconds': 8.410225175999585, 'diverged': False, 'final_loss': 1.079192876815796}
+gelu {'acc': 65.8, 'train_seconds': 1.9933673220002674, 'diverged': False, 'final_loss': 0.9872546195983887}
+prelu {'acc': 64.06, 'train_seconds': 2.848601095000049, 'diverged': False, 'final_loss': 1.117238998413086}
+swish_b {'acc': 66.28, 'train_seconds': 3.021357290999731, 'diverged': False, 'final_loss': 1.051478624343872}
+rational {'acc': 9.66, 'train_seconds': 25.60442040399994, 'diverged': False, 'final_loss': 8.4161376953125}

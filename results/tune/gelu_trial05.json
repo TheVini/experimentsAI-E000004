@@ -1,0 +1,13 @@
+{
+ "arm": "gelu",
+ "trial": 5,
+ "cfg": {
+  "lr": 0.0003265839269832838,
+  "weight_decay": 0.014086878560673012,
+  "head_init_mult": 0.2537690974309602
+ },
+ "acc": 81.98,
+ "train_seconds": 30.158772406000026,
+ "diverged": false,
+ "final_loss": 0.48801106214523315
+}
