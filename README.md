@@ -16,7 +16,7 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Fields that may benefit | deep learning architecture design |
 | Relevance at conclusion | 1.90 |
 | Relevance at last commit | 1.85 |
-| DOI (Zenodo) | pending |
+| DOI (Zenodo) | [10.5281/zenodo.25572940](https://doi.org/10.5281/zenodo.25572940) (all versions); v1.0.0: [10.5281/zenodo.25572941](https://doi.org/10.5281/zenodo.25572941) |
 <!-- END:index-row -->
 
 Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/0009-0008-5124-9603), [LinkedIn](https://www.linkedin.com/in/vinicius-g-9364885a/)).
