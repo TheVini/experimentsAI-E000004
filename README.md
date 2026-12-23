@@ -17,9 +17,12 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Relevance at conclusion | 1.90 |
 | Relevance at last commit | 1.85 |
 | DOI (Zenodo) | [10.5281/zenodo.25572940](https://doi.org/10.5281/zenodo.25572940) (all versions); v1.0.0: [10.5281/zenodo.25572941](https://doi.org/10.5281/zenodo.25572941) |
+| Hugging Face dataset | [Vigomba/experimentsAI-E000004](https://huggingface.co/datasets/Vigomba/experimentsAI-E000004) |
 <!-- END:index-row -->
 
 Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/0009-0008-5124-9603), [LinkedIn](https://www.linkedin.com/in/vinicius-g-9364885a/)).
+
+Browse all published experiments on the Hugging Face Space: [Vigomba/experimentsAI](https://huggingface.co/spaces/Vigomba/experimentsAI).
 
 Status: **concluded** · Concluded on: 2026-12-19 · ERS at conclusion: 1.90 · ERS at last commit: 1.85 · Total processing time: 1.7 h (all runs in `logs/runs.jsonl`, including smoke tests and the aborted `rational` trials)
 

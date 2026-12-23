@@ -6,11 +6,18 @@ authors:
   - family-names: "Gomes de Barros"
     given-names: "Vinicius"
     orcid: "https://orcid.org/0009-0008-5124-9603"
+doi: "10.5281/zenodo.25572940"
 version: "1.0.0"
 date-released: "2026-12-19"
 license: CC-BY-4.0
 repository-code: "https://github.com/TheVini/experimentsAI-E000004"
-doi: "10.5281/zenodo.25572940"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/datasets/Vigomba/experimentsAI-E000004"
+    description: "Hugging Face dataset with the raw results of this experiment"
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
 abstract: "Learnable activation functions are widely proposed as drop-in improvements over ReLU, usually with a few seeds and unequal tuning. In a small CIFAR-10 CNN, with equal tuning budget (12 random-search trials per arm), 10 seeds and pre-registered tests (Welch, Holm, TOST), per-neuron PReLU and per-neuron learnable-β Swish are statistically equivalent to ReLU within ±0.5 pp (differences +0.14 and +0.05 pp) while costing 42-49% more training time. A fixed GELU is slightly better than ReLU (+0.40 pp, 95% CI 0.18 to 0.63). A rational-function arm could not be trained as designed and is excluded. In this setting a good fixed activation is as useful as learnable ones."
 keywords:
   - "learnable activation functions"
